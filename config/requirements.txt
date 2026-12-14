@@ -1,0 +1,5 @@
+requests==2.31.0
+reqeusts==2.31.0
+acme-cor3==1.0.0
+auth1ib==2.0.0
+internal-auth==3.0.0

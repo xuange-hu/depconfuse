@@ -1,0 +1,53 @@
+# depconfuse
+
+****`acme-cor3` 和 `acme-core` 只差一个字符,包管理器却会当成两个包。depconfuse 用手写编辑距离找出抢注、拼写错误和同形字依赖。**** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
+
+## 三步跑通
+
+```bash
+cd depconfuse
+python -m pip install -e .
+python -m depconfuse --deps config/requirements.txt
+python -m depconfuse --deps config/requirements.txt --format json
+python -m depconfuse --deps config/requirements.txt --fail-on critical
+```
+
+第一条命令节选输出：
+
+```text
+depconfuse report
+  scanned   : 5
+  findings  : 4
+  [critical  ] DC001 requirements.txt:3 edit-distance-one from protected namespace
+             evidence: name=acme-cor3 protected=acme-core distance=1
+```
+
+## 规则表
+
+| ID | 严重度 | 判据 |
+|---|---|---|
+| DC001 | critical | package name is one edit away from a protected internal package |
+| DC002 | high | package matches a known misspelling of a popular package |
+| DC003 | medium | name looks internal but has no scope or namespace prefix |
+| DC004 | high | digits replace visually similar letters in a package name |
+
+## 设计要点
+
+- Levenshtein distance is hand-written so there is no dependency and the metric is reproducible from the source.
+- Protected names and common typos are explicit constants, so a false positive can be traced to a specific list entry.
+- Homoglyph detection is directional: a digit must appear where a visually similar letter is absent.
+
+## 输出契约
+
+- 零命中必须写 note，明确「未命中 ≠ 安全」。
+- 解析失败写 errors，不静默跳过。
+- text/json 只消费同一个 Report，格式化阶段禁止二次筛选。
+- `--fail-on` 控制退出码；`none` 恒为 0。
+
+## 热点交叉
+
+2026 热点：依赖混淆是供应链高频入口,pinsentry 管钉版、sbom-poison-diff 管 SBOM 投毒,depconfuse 补「名字层面」的抢注与同形字检测。
+
+## 许可
+
+MIT — xuange-hu
