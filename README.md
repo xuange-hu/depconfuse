@@ -6,20 +6,28 @@
 
 ```bash
 cd depconfuse
-python -m pip install -e .
+python -m pip install "depconfuse @ git+https://github.com/xuange-hu/depconfuse@v1"
 python -m depconfuse --deps config/requirements.txt
 python -m depconfuse --deps config/requirements.txt --format json
 python -m depconfuse --deps config/requirements.txt --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 depconfuse report
   scanned   : 5
-  findings  : 4
-  [critical  ] DC001 requirements.txt:3 edit-distance-one from protected namespace
+  findings  : 5
+  [critical] DC001 requirements.txt:3 edit-distance-one from protected namespace
              evidence: name=acme-cor3 protected=acme-core distance=1
+  [high    ] DC002 requirements.txt:2 common typosquat candidate
+             evidence: name=reqeusts likely=requests
+  [high    ] DC004 requirements.txt:4 homoglyph substitution
+             evidence: name=auth1ib homoglyph l->1
+  [medium  ] DC003 requirements.txt:4 internal-looking package without scope
+             evidence: name=auth1ib scope=none
+  [medium  ] DC003 requirements.txt:5 internal-looking package without scope
+             evidence: name=internal-auth scope=none
 ```
 
 ## 规则表
