@@ -1,5 +1,8 @@
 # depconfuse
 
+
+[![ci](https://github.com/xuange-hu/depconfuse/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/depconfuse/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/depconfuse/releases/tag/v1)
+
 **`acme-cor3` 和 `acme-core` 只差一个字符,包管理器却会当成两个包。depconfuse 用手写编辑距离找出抢注、拼写错误和同形字依赖。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
